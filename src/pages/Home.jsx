@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import TodoForm from "../components/TodoForm";
 import TodoList from "../components/TodoList";
+import Navbar from "../components/Navbar";
 
 function Home() {
 
@@ -22,39 +23,66 @@ function Home() {
       completed: false
     };
 
-    setTodos([...todos, newTodo]);
+    setTodos((prev) => [...prev, newTodo]);
   };
 
   const deleteTodo = (id) => {
-    setTodos(todos.filter(t => t.id !== id));
+    setTodos((prev) => prev.filter(todo => todo.id !== id));
   };
 
   const toggleTodo = (id) => {
-    setTodos(
-      todos.map(t =>
-        t.id === id ? { ...t, completed: !t.completed } : t
+    setTodos((prev) =>
+      prev.map(todo =>
+        todo.id === id
+          ? { ...todo, completed: !todo.completed }
+          : todo
+      )
+    );
+  };
+
+  const updateTodo = (id, newText) => {
+    setTodos((prev) =>
+      prev.map(todo =>
+        todo.id === id
+          ? { ...todo, text: newText }
+          : todo
       )
     );
   };
 
   return (
 
-    <div className="max-w-xl mx-auto mt-10">
+    <div
+      className="w-screen h-screen bg-cover bg-center flex items-center "
+      style={{
+        backgroundImage:
+          "url('https://4kwallpapers.com/images/walls/thumbs_3t/25811.jpg')"
+      }}
+    >
 
-      <h1 className="text-3xl font-bold mb-6">
-        Todo App
-      </h1>
+      {/* sağ tarafa kaydırılmış kutu */}
+      <div className="mt-[10%] ml-[38%] backdrop-blur-md lightgreen shadow-2xl rounded-2xl p-10 w-[320px]">
 
-      <TodoForm addTodo={addTodo} />
+        <h1 className="text-4xl font-bold text-center darkslategray mb-6">
+          My Todo List
+        </h1>
 
-      <TodoList
-        todos={todos}
-        deleteTodo={deleteTodo}
-        toggleTodo={toggleTodo}
-      />
+        <TodoForm addTodo={addTodo} />
+
+        <p className="text-gray-600 mt-4 text-center">
+          Toplam görev: {todos.length}
+        </p>
+
+        <TodoList
+          todos={todos}
+          deleteTodo={deleteTodo}
+          toggleTodo={toggleTodo}
+          updateTodo={updateTodo}
+        />
+
+      </div>
 
     </div>
-
   );
 }
 

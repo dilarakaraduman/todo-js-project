@@ -1,6 +1,6 @@
 import TodoItem from "./TodoItem";
 
-function TodoList({ todos, deleteTodo, toggleTodo }) {
+function TodoList({ todos, deleteTodo, toggleTodo,updateTodo }) {
 
   return (
     <div className="flex flex-col gap-3 mt-4">
@@ -11,6 +11,8 @@ function TodoList({ todos, deleteTodo, toggleTodo }) {
           todo={todo}
           deleteTodo={deleteTodo}
           toggleTodo={toggleTodo}
+          updateTodo={updateTodo}
+
         />
       ))}
 

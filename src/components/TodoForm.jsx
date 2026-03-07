@@ -7,26 +7,24 @@ function TodoForm({ addTodo }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!text) return;
+    if (text.trim() === "") return;
 
     addTodo(text);
     setText("");
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-2">
+    <form onSubmit={handleSubmit} className="flex gap-3">
 
       <input
         type="text"
-        className="border p-2 rounded w-full"
-        placeholder="Yeni görev ekle"
+        placeholder="Yeni görev ekle..."
+        className="border p-3 rounded w-full"
         value={text}
         onChange={(e) => setText(e.target.value)}
       />
 
-      <button
-        className="bg-blue-500 text-white px-4 rounded"
-      >
+      <button className="bg-yellow-600 text-white px-4 rounded">
         Ekle
       </button>
 
@@ -35,3 +33,4 @@ function TodoForm({ addTodo }) {
 }
 
 export default TodoForm;
+
